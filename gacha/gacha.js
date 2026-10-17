@@ -81,8 +81,6 @@ const chooseTwoStar = (roll, twoStarRate, threeStarRate) => {
 	const divider = twoStarRate / twoStars.length;
 	const remainder = roll - threeStarRate;
 	const quotient = Math.floor(remainder / divider);
-	console.log(roll);
-	console.log(quotient);
 	pullData.id = Number(twoStars[quotient].id);
 	pullData.title = twoStars[quotient].title;
 	return pullData;

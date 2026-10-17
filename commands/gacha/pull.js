@@ -12,6 +12,7 @@ const emojis = require('../../utility/emojis.json');
 const { cleanString } = require('../../utility/string');
 
 module.exports = {
+	cooldown: 10,
 	data: new SlashCommandBuilder()
 		.setName('pull')
 		.setDescription('Does a x1 or x10 pull on the selected banner')
@@ -93,7 +94,10 @@ module.exports = {
 				.addActionRowComponents(afterRevealActionRow);
 
 			buttonCollector.on('collect', async (secondInteraction) => {
-				console.log(secondInteraction.customId);
+				if (interaction.user.id != secondInteraction.user.id) {
+					return secondInteraction.deferUpdate();
+				}
+
 				if (secondInteraction.customId == 'reveal') {
 					await secondInteraction.update({
 						components: [afterRevealContainer],
@@ -169,7 +173,6 @@ const tenPullAfterRevealSection = (result) => {
 		const student = cleanString(pull.title);
 
 		const icon = emojis[student].text;
-		console.log(icon);
 		if (count <= 5) {
 			rowOneText = rowOneText.concat(icon + ' ');
 		}
